@@ -112,11 +112,16 @@ const Q=[
 {h:['你的心动雷达','Your heart radar'],note:['拖一拖，没有对错。','Slide it. There are no wrong answers.'],f:[
  ['seek','你更容易对谁心动？','Who do you tend to fall for?','r',[['只对男生','Only men'],['几乎都是男生','Almost only men'],['主要是男生','Mostly men'],['偏男生一点','A bit more men'],['男生女生都可以','Anyone'],['偏女生一点','A bit more women'],['主要是女生','Mostly women'],['几乎都是女生','Almost only women'],['只对女生','Only women']]]]},
 {h:['你的恋爱观','How you see love'],f:[
- ['ideal','你理想中的感情是…（可多选）','Your ideal relationship is… (pick any)','m',[['势均力敌，彼此成就','Equals who lift each other up'],['灵魂伴侣，无话不谈','Soulmates who can talk about anything'],['安稳踏实，细水长流','Steady and calm, built to last'],['热烈浪漫，一直有心动','Passionate, with lasting spark'],['各自独立，互相支持','Independent, yet always supportive'],['一起冒险，探索世界','Partners in adventure']]],
- ['value','感情里你最看重（可多选）','What you value most in love (pick any)','m',[['真诚','Honesty'],['尊重','Respect'],['情绪稳定','Emotional steadiness'],['共同成长','Growing together'],['安全感','Feeling secure'],['有趣','Fun'],['责任感','Reliability'],['理解我的事业','Understanding my career']]]]},
+ ['ideal','你理想中的感情，最想要的是哪两个？（最多选 2 个）','Your ideal relationship: which two matter most? (up to 2)','m',[['势均力敌，彼此成就','Equals who lift each other up'],['灵魂伴侣，无话不谈','Soulmates who can talk about anything'],['安稳踏实，细水长流','Steady and calm, built to last'],['热烈浪漫，一直有心动','Passionate, with lasting spark'],['各自独立，互相支持','Independent, yet always supportive'],['一起冒险，探索世界','Partners in adventure']]],
+ ['value','感情里你最看重的三样（最多选 3 个）','The three things you value most in love (up to 3)','m',[['真诚','Honesty'],['尊重','Respect'],['情绪稳定','Emotional steadiness'],['共同成长','Growing together'],['安全感','Feeling secure'],['有趣','Fun'],['责任感','Reliability'],['理解我的事业','Understanding my career']]]]},
 {h:['你的恋爱观','How you see love'],f:[
  ['career','事业和感情','Career and love','c',[['事业优先，感情是加分','Career first, love is a bonus'],['两者同样重要','Equally important'],['遇到对的人，愿意为感情调整','Would adjust for the right person'],['看人生阶段','Depends on the stage of life']]],
  ['love','你觉得真爱是…','True love is…','c',[['遇到的','Found'],['经营出来的','Built'],['都有一点','A bit of both'],['还不信，等你来说服我','Not convinced yet. Prove me wrong']]]]},
+{h:['如果只能选一个','If you could only keep one'],note:['都想要很正常，但真到了取舍的时候呢？','Wanting it all is normal. But if you had to choose?'],f:[
+ ['tSpark','安稳踏实 和 一直心动，更不能缺哪个？','Steady and safe, or always a spark: which can you not do without?','c',[['安稳踏实','Steady and safe'],['一直心动','Always a spark']]],
+ ['tTalk','懂你的心事 和 陪你做事，更想要哪个？','Someone who understands your heart, or someone who does life with you?','c',[['懂我的心事','Understands my heart'],['陪我做事','Does life with me']]],
+ ['tCareer','很懂你、事业普通 和 事业出色、不太懂你，你会选？','Deeply understands you with an ordinary career, or a brilliant career but doesn\'t quite get you?','c',[['很懂我，事业普通','Gets me, ordinary career'],['事业出色，不太懂我','Brilliant career, doesn\'t quite get me']]],
+ ['tSpace','各自独立 和 形影不离，你更向往？','Independent lives, or inseparable?','c',[['各自独立，互相支持','Independent, yet supportive'],['形影不离，一起生活','Inseparable, sharing everything']]]]},
 {h:['你的恋爱说明书','Your love manual'],note:['没有标准答案，选最像你的。','No right answers. Pick what fits you.'],f:[
  ['space','在一起后，你需要多少自己的时间？','Once together, how much time of your own do you need?','c',[['几乎都想黏在一起','Want to be together almost all the time'],['每周有一两天自己的时间就好','A day or two a week to myself'],['需要挺多独处时间，才能好好爱人','Plenty of alone time, so I can love well'],['看状态，忙的时候需要空间','Depends. More space when I\'m busy']]],
  ['feelLoved','你最容易在哪种时刻感到被爱？（最多选 2 个）','When do you feel most loved? (up to 2)','m',[['听到真心的夸奖和肯定','Sincere words and praise'],['Ta 放下手机，专心陪我','Their full attention, phone down'],['Ta 记得我随口说过的小事','They remember little things I said'],['Ta 帮我分担麻烦事','They help with the hard stuff'],['拥抱、牵手这些身体亲近','Hugs and holding hands'],['用心挑的小礼物','A thoughtful little gift']]],
@@ -130,8 +135,8 @@ const Q=[
 {h:['最想有人陪的那件事','The one you wish someone shared'],f:[
  ['alone','哪一件身边很少有人懂，你最希望有人陪你做？','Which one do people around you rarely get, and you most wish someone would share?','pick']]},
 {h:['被陪伴的样子','Being accompanied'],f:[
- ['feel','有人陪你做这件事时，你希望 Ta…','When someone shares it with you, you hope they…','m',[['和我一起投入','Get into it with me'],['安静地陪在旁边','Quietly keep me company'],['听我讲个不停','Listen to me geek out'],['帮我拍照记录','Take photos of me'],['帮我安排好细节','Handle the logistics'],['夸夸我','Cheer me on']]],
- ['give','你愿意为喜欢的人做什么？','What would you happily do for someone you like?','m',[['陪 Ta 去 Ta 爱的地方','Go where they love'],['学 Ta 的爱好','Learn their hobby'],['做饭给 Ta 吃','Cook for them'],['认真听 Ta 讲','Really listen'],['给 Ta 足够空间','Give them space'],['帮 Ta 解决麻烦','Help fix problems']]]]},
+ ['feel','有人陪你做这件事时，你最希望 Ta…（最多选 2 个）','When someone shares it with you, you most hope they… (up to 2)','m',[['和我一起投入','Get into it with me'],['安静地陪在旁边','Quietly keep me company'],['听我讲个不停','Listen to me geek out'],['帮我拍照记录','Take photos of me'],['帮我安排好细节','Handle the logistics'],['夸夸我','Cheer me on']]],
+ ['give','你最愿意为喜欢的人做什么？（最多选 2 个）','What would you most happily do for someone you like? (up to 2)','m',[['陪 Ta 去 Ta 爱的地方','Go where they love'],['学 Ta 的爱好','Learn their hobby'],['做饭给 Ta 吃','Cook for them'],['认真听 Ta 讲','Really listen'],['给 Ta 足够空间','Give them space'],['帮 Ta 解决麻烦','Help fix problems']]]]},
 {h:['几个现实问题','A few practical ones'],note:['这一页只给小涵牵线参考，不会出现在你的结果卡上。','Only for Xiaohan. These won\'t appear on your result card.'],f:[
  ['ld','异地恋可以吗？','Long distance?','c',[['可以','Fine'],['看情况','Maybe'],['不行','No']]],
  ['five','五年后想在哪生活？','Where in five years?','c',[['留在美国','Stay in the US'],['回国','Back to China'],['都可以','Either'],['还不确定','Not sure']]],
@@ -153,7 +158,7 @@ const IT=[
 {ax:'c',l:1,q:['我觉得最好的爱情，是从深厚的友情里慢慢长出来的。','The best love grows slowly out of a deep friendship.']},
 {ax:'a',l:1,r:1,q:['遇到难过的事，我第一个想找伴侣说。','When something hurts, my partner is the first person I want to tell.']},
 {ax:'b',l:1,r:1,q:['即使暂时不在一起，我也相信我们的感情是稳的。','Even when we\'re apart, I trust that we\'re solid.']},
-{ax:'c',m:1,q:['在一起三年后，你最希望你们的感情是…（可多选）','Three years in, you most hope your relationship is… (pick any)'],o:[['依然会脸红心跳','Still makes my heart race'],['常常有新鲜的小惊喜','Full of little surprises'],['像家人一样安心','Safe, like family'],['一起把生活经营得越来越好','Building a better life together']]},
+{ax:'c',m:1,q:['在一起三年后，你最希望你们的感情是…（最多选 2 个）','Three years in, you most hope your relationship is… (up to 2)'],o:[['依然会脸红心跳','Still makes my heart race'],['常常有新鲜的小惊喜','Full of little surprises'],['像家人一样安心','Safe, like family'],['一起把生活经营得越来越好','Building a better life together']]},
 {ax:'a',q:['Ta 提议互相共享定位、手机随便看，你会…','They suggest sharing locations and open phones. You…'],o:[['好呀，本来就没什么秘密','Sure, nothing to hide'],['可以，但不想被时时查看','Okay, but don\'t check on me all the time'],['有点别扭，想保留一点隐私','A bit uneasy. I want some privacy'],['不能接受，会觉得被盯着','No. It would feel like being watched']]},
 {ax:'b',q:['吵完架，Ta 说"我想先冷静一下"，你会…','After a fight, they say "I need to cool down first." You…'],o:[['好，各自冷静完再聊','Fine, we\'ll talk once we\'re both calm'],['答应了，但心里有点不踏实','Agree, but feel a bit unsettled'],['想现在就说清楚，越等越难受','Want to settle it now. Waiting feels worse'],['开始担心 Ta 是不是不想要我了','Start worrying they don\'t want me anymore']]},
 {ax:'c',q:['热恋期过去，没那么心跳了，你会觉得…','The honeymoon phase is over and the butterflies fade. You feel…'],o:[['是不是没那么爱了','Maybe the love is fading'],['有点失落，想办法找回心动','A bit sad, and want to bring the spark back'],['很正常，喜欢换了一种样子','That\'s normal. Love just changes shape'],['这才是感情真正开始的时候','This is where real love begins']]},
@@ -241,7 +246,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
 try{A=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){A={}}
 const STEPS=[{g:0},{g:1},...IT.map((_,i)=>({i})),...Q.slice(2).map((_,j)=>({g:j+2})),{ok:1}];
 const N=STEPS.length;
-const LIM={feelLoved:2,showLove:2};
+const LIM={feelLoved:2,showLove:2,ideal:2,value:3,feel:2,give:2};
 const allOpts=Q.flatMap(s=>s.f).filter(f=>f[4]).flatMap(f=>f[4]);
 const tr=z=>{const o=allOpts.find(x=>x[0]===z);return o?T(o):z};
 function chips(k,opts,multi){
@@ -294,7 +299,7 @@ function render(){
 }
 function go(d){step+=d;render();window.scrollTo({top:0})}
 $('#stage').addEventListener('click',e=>{
-  const op=e.target.closest('.opt');if(op&&IT[+op.dataset.i].m){const i=+op.dataset.i,n=+op.dataset.n,l=A['i'+i]?.list||[];A['i'+i]={list:l.includes(n)?l.filter(x=>x!==n):[...l,n]};save();op.setAttribute('aria-pressed',String(A['i'+i].list.includes(n)));return}if(op){A['i'+op.dataset.i]={v:+op.dataset.n};save();op.parentNode.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===op)));setTimeout(()=>{if(STEPS[step]?.i===+op.dataset.i)go(1)},260);return}
+  const op=e.target.closest('.opt');if(op&&IT[+op.dataset.i].m){const i=+op.dataset.i,n=+op.dataset.n,l=A['i'+i]?.list||[];if(!l.includes(n)&&l.length>=2){toast(L('最多选 2 个','Pick up to 2'));return}A['i'+i]={list:l.includes(n)?l.filter(x=>x!==n):[...l,n]};save();op.setAttribute('aria-pressed',String(A['i'+i].list.includes(n)));return}if(op){A['i'+op.dataset.i]={v:+op.dataset.n};save();op.parentNode.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===op)));setTimeout(()=>{if(STEPS[step]?.i===+op.dataset.i)go(1)},260);return}
   const b=e.target.closest('.chip');if(b){const{k,v,m}=b.dataset;
     if(m){const c=A[k]||{list:[],other:''};c.list=c.list||[];if(LIM[k]&&!c.list.includes(v)&&c.list.length>=LIM[k]){toast(L(`最多选 ${LIM[k]} 个`,`Pick up to ${LIM[k]}`));return}c.list=c.list.includes(v)?c.list.filter(x=>x!==v):[...c.list,v];A[k]=c;b.setAttribute('aria-pressed',String(c.list.includes(v)))}
     else{const on=A[k]?.v===v;A[k]=on?{}:{v};b.parentNode.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!on&&x===b)));const o=b.parentNode.nextElementSibling;if(o)o.value=''}
@@ -321,7 +326,7 @@ const pct=x=>Math.round(x*100);
 function near(x){return Math.abs(x-.5)<.08}
 function mixOf(sc){const f={a:sc.a,b:sc.b,c:sc.c};let any=0;for(const k in f){if(Math.abs(f[k]-.5)<=.125){f[k]=f[k]>=.5?.49:.5;any=1}}return any?typeOf(f):null}
 function manual(){const g=k=>{const a=A[k];if(!a)return '';const l=a.list?[...a.list.map(tr),...(a.other?[a.other]:[])]:a.v?[tr(a.v)]:[];return l.join(L('、',', '))};
-  const rows=[[L('自己的时间','Time alone'),g('space')],[L('让你感到被爱','You feel loved by'),g('feelLoved')],[L('你表达爱的方式','You show love by'),g('showLove')],[L('吵架时你会','In a fight you'),g('fight')],[L('吵架后你希望','After a fight you want'),g('fightNeed')],[L('你心里的承诺','Commitment to you'),g('commit')]].filter(r=>r[1]);
+  const rows=[[L('自己的时间','Time alone'),g('space')],[L('让你感到被爱','You feel loved by'),g('feelLoved')],[L('你表达爱的方式','You show love by'),g('showLove')],[L('吵架时你会','In a fight you'),g('fight')],[L('吵架后你希望','After a fight you want'),g('fightNeed')],[L('你心里的承诺','Commitment to you'),g('commit')],[L('只能选一个时','When you must choose'),['tSpark','tTalk','tCareer','tSpace'].map(g).filter(Boolean).join(L('；','; '))]].filter(r=>r[1]);
   if(!rows.length)return '';
   const tips=[];const fl=A.feelLoved?.list||[],sl=A.showLove?.list||[];
   if(fl.length&&sl.length&&!fl.some((x,i)=>LANGMAP[x]!=null&&sl.some(y=>LANGMAP2[y]===LANGMAP[x])))tips.push(L('你感受爱的方式和你表达爱的方式不太一样。可以直接告诉对方你需要什么，别指望 Ta 猜到。','The way you feel loved differs from how you show it. Tell your partner what you need instead of hoping they guess.'));
@@ -344,6 +349,7 @@ function finish(){
   <p>${esc(T(p.vibe))}</p>
   ${mx?`<p class="note">${L(`你有几条维度在中间附近，所以你不只是${p.n[0]}，也有${PS[mx].n[0]}的一面：${PS[mx].say[0]}`,`A few of your scores sit near the middle, so you're not only ${p.n[1]}. You also have a ${PS[mx].n[1]} side: ${PS[mx].say[1]}`)}</p>`:''}
   <h3>${L('你在三条维度上的位置','Where you sit')}</h3>
+  <p class="note">${L('这是你此刻的状态，不是给你贴的标签。隔一段时间再测，有几题答得不一样很正常，离中间越近的维度越容易变。第一次凭直觉作答的结果，通常最接近真实的你。','This is where you are now, not a fixed label. If you retake it later, a few answers may change. That\'s normal, especially on scales near the middle. Your first, gut-feel answers usually say the most.')}</p>
   ${axes.map(([l,r,x,d])=>`<div class="ax"><div class="axl"><b>${l}</b><span>${d}</span><b>${r}</b></div><div class="track"><i style="left:${pct(x)}%"></i></div></div>`).join('')}
   ${between.length&&!mx?`<p class="note">${L(`你在「${between.join('」「')}」之间比较平衡，结果里另一边的描述可能也很像你。`,`You\'re fairly balanced on ${between.join(' and ')}, so the neighbouring type may fit you too.`)}</p>`:''}
   ${seekTxt.length>1?`<h3>${L('你在寻找什么','What you\'re looking for')}</h3><p>${esc(seekTxt)}</p>`:''}

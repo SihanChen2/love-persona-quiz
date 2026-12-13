@@ -109,7 +109,7 @@ const Q=[
  ['city','在哪个城市？','Which city are you in?','t'],
  ['gender','你是','You are','c',[['女生','A woman'],['男生','A man'],['非二元','Non-binary'],['不想说','Prefer not to say']]]]},
 {h:['你的心动雷达','Your heart radar'],note:['拖一拖，没有对错。','Slide it. There are no wrong answers.'],f:[
- ['seek','你更容易对谁心动？','Who do you tend to fall for?','r',[['只对男生','Only men'],['主要是男生','Mostly men'],['男生女生都可以','Anyone'],['主要是女生','Mostly women'],['只对女生','Only women']]]]},
+ ['seek','你更容易对谁心动？','Who do you tend to fall for?','r',[['只对男生','Only men'],['几乎都是男生','Almost only men'],['主要是男生','Mostly men'],['偏男生一点','A bit more men'],['男生女生都可以','Anyone'],['偏女生一点','A bit more women'],['主要是女生','Mostly women'],['几乎都是女生','Almost only women'],['只对女生','Only women']]]]},
 {h:['你的恋爱观','How you see love'],f:[
  ['ideal','你理想中的感情是…（可多选）','Your ideal relationship is… (pick any)','m',[['势均力敌，彼此成就','Equals who lift each other up'],['灵魂伴侣，无话不谈','Soulmates who can talk about anything'],['安稳踏实，细水长流','Steady and calm, built to last'],['热烈浪漫，一直有心动','Passionate, with lasting spark'],['各自独立，互相支持','Independent, yet always supportive'],['一起冒险，探索世界','Partners in adventure']]],
  ['value','感情里你最看重（可多选）','What you value most in love (pick any)','m',[['真诚','Honesty'],['尊重','Respect'],['情绪稳定','Emotional steadiness'],['共同成长','Growing together'],['安全感','Feeling secure'],['有趣','Fun'],['责任感','Reliability'],['理解我的事业','Understanding my career']]]]},
@@ -241,7 +241,7 @@ function fieldHTML([k,z,e,t,o]){
   if(t==='a')return `<label>${q}<textarea data-k="${k}" class="txt">${esc(A[k]?.v||'')}</textarea></label>`;
   if(t==='c')return `<div class="fld">${q}${chips(k,o,false)}</div>`;
   if(t==='m')return `<div class="fld">${q}${chips(k,o,true)}</div>`;
-  if(t==='r'){const i=A[k]?.i??2;return `<div class="fld">${q}<div class="radar"><input type="range" min="0" max="4" step="1" value="${i}" data-k="${k}" class="rng" aria-valuetext="${esc(T(o[i]))}"><div class="ends"><span>${L('男生','Men')}</span><span>${L('女生','Women')}</span></div><p class="rv" id="rv_${k}">${esc(T(o[i]))}</p></div></div>`}
+  if(t==='r'){const i=Math.min(A[k]?.i??4,o.length-1);return `<div class="fld">${q}<div class="radar"><input type="range" min="0" max="${o.length-1}" step="1" value="${i}" data-k="${k}" class="rng" aria-valuetext="${esc(T(o[i]))}"><div class="ends"><span>${L('男生','Men')}</span><span>${L('女生','Women')}</span></div><p class="rv" id="rv_${k}">${esc(T(o[i]))}</p></div></div>`}
   if(t==='pick'){const fav=[...(A.fav?.list||[]),...(A.fav?.other?[A.fav.other]:[])];
     const opts=fav.map(v=>[v,allOpts.find(x=>x[0]===v)?.[1]||v]);
     return `<div class="fld">${q}${opts.length?'':`<p class="note">${L('上一步还没选，也可以直接写：','Nothing picked yet. You can type it here:')}</p>`}${chips(k,opts,false)}</div>`}

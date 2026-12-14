@@ -137,13 +137,27 @@ const Q=[
 {h:['被陪伴的样子','Being accompanied'],f:[
  ['feel','有人陪你做这件事时，你最希望 Ta…（最多选 2 个）','When someone shares it with you, you most hope they… (up to 2)','m',[['和我一起投入','Get into it with me'],['安静地陪在旁边','Quietly keep me company'],['听我讲个不停','Listen to me geek out'],['帮我拍照记录','Take photos of me'],['帮我安排好细节','Handle the logistics'],['夸夸我','Cheer me on']]],
  ['give','你最愿意为喜欢的人做什么？（最多选 2 个）','What would you most happily do for someone you like? (up to 2)','m',[['陪 Ta 去 Ta 爱的地方','Go where they love'],['学 Ta 的爱好','Learn their hobby'],['做饭给 Ta 吃','Cook for them'],['认真听 Ta 讲','Really listen'],['给 Ta 足够空间','Give them space'],['帮 Ta 解决麻烦','Help fix problems']]]]},
+{h:['被看见的你','The you people see'],f:[
+ ['knownFor','别人通常因为什么记住你？','What do people usually remember you for?','c',[['学历','My degree'],['工作','My job'],['能力和想法','My abilities and ideas'],['爱好','My hobbies'],['性格里好玩的地方','The fun side of my personality']]],
+ ['wantKnown','你希望被因为什么记住？','What do you wish you were remembered for?','c',[['学历','My degree'],['工作','My job'],['能力和想法','My abilities and ideas'],['爱好','My hobbies'],['性格里好玩的地方','The fun side of my personality']]],
+ ['appreciate','你最希望另一半欣赏你什么？（最多选 2 个）','What do you most want a partner to appreciate in you? (up to 2)','m',[['能力和想法','My abilities and ideas'],['潜力','My potential'],['善良','My kindness'],['有趣','My fun side'],['真实的样子','The real me']]]]},
+{h:['最难的时候','When it\'s hard'],f:[
+ ['hardTime','累了一天，或在最难的时候，你最希望另一半怎么做？（最多选 2 个）','After a long day, or at your hardest moments, what do you most want a partner to do? (up to 2)','m',[['接住我、宠着我','Catch me and spoil me a little'],['帮我出主意','Help me figure it out'],['安静陪着我','Stay quietly by my side'],['给我打气','Cheer me on'],['帮我分担实际的事','Take some practical things off my plate'],['给我空间','Give me space']]],
+ ['drain','和哪种人相处你最累？（最多选 2 个）','Who wears you out the most? (up to 2)','m',[['爱炫耀的','Show-offs'],['爱说教的','Lecturers'],['不欣赏你的','People who don\'t appreciate you'],['消息不回的','People who leave you on read'],['太黏人的','People who are too clingy']]]]},
+{h:['现在的你','You, right now'],f:[
+ ['nowFuture','选另一半时，你更看重对方现在的样子，还是一起走下去的未来？','In a partner, do you care more about who they are now, or the future you could build?','c',[['现在就稳定','Stable right now'],['更看潜力和成长','Potential and growth'],['两个都要','Both']]],
+ ['findNow','现在的你，对找另一半是？','Right now, finding a partner feels like…','c',[['很想找但没遇到','I really want to, but haven\'t met the one'],['想按自己的节奏来','I\'ll go at my own pace'],['家里催得多','My family keeps pushing'],['还在犹豫','I\'m still unsure']]]]},
+{h:['关于你的家','About your family'],note:['这一页只给小涵看，不会出现在你的结果卡上。每题都可以选"不想说"。','Only for Xiaohan, never on your result card. "Prefer not to say" is always fine.'],f:[
+ ['famRole','在家里，你更像哪个角色？','In your family, which role fits you?','c',[['照顾大家的老大','The eldest who looks after everyone'],['被宠着的老幺','The spoiled youngest'],['家里唯一的孩子','The only child'],['夹在中间的那个','The one in the middle'],['和家里不太联系','Not in close touch with family'],['不想说','Prefer not to say']]],
+ ['famGave','长大的过程中，家里给你最多的是？（最多选 2 个）','Growing up, what did your family give you most? (up to 2)','m',[['经济上的支持','Financial support'],['情感上的陪伴','Emotional closeness'],['自由','Freedom'],['期待和要求','Expectations'],['好像都不太多','Not much of anything'],['不想说','Prefer not to say']]],
+ ['famLabel','家里人对你有没有某个印象，你一直想摆脱？','Is there a label your family has for you that you\'ve always wanted to shake off?','c',[['有（可以在下面写一句）','Yes (write it below if you like)'],['没有','No'],['不想说','Prefer not to say']]]]},
 {h:['几个现实问题','A few practical ones'],note:['这一页只给小涵牵线参考，不会出现在你的结果卡上。','Only for Xiaohan. These won\'t appear on your result card.'],f:[
  ['ld','异地恋可以吗？','Long distance?','c',[['可以','Fine'],['看情况','Maybe'],['不行','No']]],
  ['five','五年后想在哪生活？','Where in five years?','c',[['留在美国','Stay in the US'],['回国','Back to China'],['都可以','Either'],['还不确定','Not sure']]],
  ['kids','想要孩子吗？','Kids?','c',[['想要','Yes'],['不想要','No'],['还没想好','Not sure yet']]],
  ['marry','结婚节奏','Marriage timeline','c',[['1–2 年内','In 1–2 years'],['3–5 年内','In 3–5 years'],['随缘','No rush']]]]},
 {h:['最后一步','Last step'],f:[
- ['more','还有想让小涵知道的吗？（可不填）','Anything else Xiaohan should know? (optional)','a']]}
+ ['more','有什么想只告诉小涵的吗？（选填）','Anything you\'d like to tell only Xiaohan? (optional)','a']]}
 ];
 const LK=[['完全不像我','Not me at all'],['不太像我','Not really me'],['说不准','Not sure'],['比较像我','Somewhat me'],['非常像我','Very much me']];
 const IT=[
@@ -246,7 +260,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
 try{A=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){A={}}
 const STEPS=[{g:0},{g:1},...IT.map((_,i)=>({i})),...Q.slice(2).map((_,j)=>({g:j+2})),{ok:1}];
 const N=STEPS.length;
-const LIM={feelLoved:2,showLove:2,ideal:2,value:3,feel:2,give:2};
+const LIM={feelLoved:2,showLove:2,ideal:2,value:3,feel:2,give:2,appreciate:2,hardTime:2,drain:2,famGave:2};
 const allOpts=Q.flatMap(s=>s.f).filter(f=>f[4]).flatMap(f=>f[4]);
 const tr=z=>{const o=allOpts.find(x=>x[0]===z);return o?T(o):z};
 function chips(k,opts,multi){
@@ -275,9 +289,9 @@ function intro(){
   $('#prog').innerHTML='';
   $('#stage').innerHTML=`<div class="intro"><div class="crew">${['dog','cat','bunny','pig'].map(k=>`<svg viewBox="0 0 200 200" aria-hidden="true">${C[k]}</svg>`).join('')}</div>
   <h2>${L('你是哪一种恋人？','What kind of lover are you?')}</h2>
-  <p>${L('大约 30 题，8 分钟左右。测完你会得到自己的恋爱人格，看见自己在寻找什么、什么样的人更适合你，还有三个留给自己的问题。','About 30 questions, 8 minutes. You\'ll get your love persona, see what you\'re looking for and who may suit you, plus three questions to sit with.')}</p>
+  <p>${L('大约 38 题，10 分钟左右。测完你会得到自己的恋爱人格，看见自己在寻找什么、什么样的人更适合你，还有三个留给自己的问题。','About 38 questions, 10 minutes. You\'ll get your love persona, see what you\'re looking for and who may suit you, plus three questions to sit with.')}</p>
   <p class="note">${L('人格题的思路来自心理学里的成人依恋研究和爱情风格研究，题目是原创的。这是帮你认识自己的小测试，不是心理诊断。','The persona questions draw on adult attachment and love-style research, written fresh for this quiz. It\'s for self-reflection, not a psychological diagnosis.')}</p>
-  <p class="note">${L('页面不会保存或上传你的回答。做完后，由你自己决定要不要把结果发给小涵。','Nothing is saved or uploaded. At the end, you decide whether to send your result to Xiaohan.')}</p>
+  <p class="note">${L('这里没有标准答案。页面不会保存或上传你的回答，只有你决定发给小涵，她才会看到。除了人格题，不想答的都可以跳过。','There are no right answers. Nothing is saved or uploaded, and Xiaohan only sees it if you choose to send it. Apart from the persona questions, skip anything you like.')}</p>
   <p class="motto">${T(MOTTO)}</p>
   <div class="nav"><span></span><button type="button" class="pri" id="next">${L('开始','Start')}</button></div></div>`;
 }
@@ -326,7 +340,7 @@ const pct=x=>Math.round(x*100);
 function near(x){return Math.abs(x-.5)<.08}
 function mixOf(sc){const f={a:sc.a,b:sc.b,c:sc.c};let any=0;for(const k in f){if(Math.abs(f[k]-.5)<=.125){f[k]=f[k]>=.5?.49:.5;any=1}}return any?typeOf(f):null}
 function manual(){const g=k=>{const a=A[k];if(!a)return '';const l=a.list?[...a.list.map(tr),...(a.other?[a.other]:[])]:a.v?[tr(a.v)]:[];return l.join(L('、',', '))};
-  const rows=[[L('自己的时间','Time alone'),g('space')],[L('让你感到被爱','You feel loved by'),g('feelLoved')],[L('你表达爱的方式','You show love by'),g('showLove')],[L('吵架时你会','In a fight you'),g('fight')],[L('吵架后你希望','After a fight you want'),g('fightNeed')],[L('你心里的承诺','Commitment to you'),g('commit')],[L('只能选一个时','When you must choose'),['tSpark','tTalk','tCareer','tSpace'].map(g).filter(Boolean).join(L('；','; '))]].filter(r=>r[1]);
+  const rows=[[L('自己的时间','Time alone'),g('space')],[L('让你感到被爱','You feel loved by'),g('feelLoved')],[L('你表达爱的方式','You show love by'),g('showLove')],[L('吵架时你会','In a fight you'),g('fight')],[L('吵架后你希望','After a fight you want'),g('fightNeed')],[L('你心里的承诺','Commitment to you'),g('commit')],[L('最难时希望 Ta','At your hardest, you want them to'),g('hardTime')],[L('最希望被欣赏','Most want to be appreciated for'),g('appreciate')],[L('只能选一个时','When you must choose'),['tSpark','tTalk','tCareer','tSpace'].map(g).filter(Boolean).join(L('；','; '))]].filter(r=>r[1]);
   if(!rows.length)return '';
   const tips=[];const fl=A.feelLoved?.list||[],sl=A.showLove?.list||[];
   if(fl.length&&sl.length&&!fl.some((x,i)=>LANGMAP[x]!=null&&sl.some(y=>LANGMAP2[y]===LANGMAP[x])))tips.push(L('你感受爱的方式和你表达爱的方式不太一样。可以直接告诉对方你需要什么，别指望 Ta 猜到。','The way you feel loved differs from how you show it. Tell your partner what you need instead of hoping they guess.'));

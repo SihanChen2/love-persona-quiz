@@ -88,6 +88,7 @@ label .q{margin-bottom:0}
 @media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{max-width:180px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.opt,.bar i{transition:none}}
 .okc{display:grid;gap:12px;margin:22px 0}.big{font-size:17px;padding:16px 18px;border-radius:16px}.mix{margin:.3em 0 0;font-weight:600;color:var(--red)}.man{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0}.man dt{color:#8a6a72}.man dd{margin:0}
+.upst{border-radius:12px;padding:10px 14px;background:var(--blush);font-weight:600}.upst[data-s=fail]{color:var(--red)}
 </style>
 </head>
 <body>
@@ -96,7 +97,7 @@ label .q{margin-bottom:0}
 <div class="panel" id="quiz"><div id="prog"></div><div id="stage"></div></div>
 <div class="panel" id="out" hidden><div id="res"></div>
 <div class="sendbox"><h3 id="h_share"></h3><textarea id="share" readonly></textarea><div class="row2"><button id="copyShare" class="pri" type="button"></button></div></div>
-<div class="sendbox" id="send"><h3 id="h_send"></h3><p class="note" id="p_send"></p><textarea id="card" readonly></textarea><div class="row2"><button id="copy" class="pri" type="button"></button></div></div>
+<div class="sendbox" id="send"><h3 id="h_send"></h3><p class="upst" id="upst" hidden></p><p class="note" id="p_send"></p><textarea id="card" readonly></textarea><div class="row2"><button id="copy" class="pri" type="button"></button></div></div>
 <p class="note" id="nosend" hidden></p><button type="button" class="pri" id="late" hidden></button>
 <div class="row2"><button id="redo" type="button"></button><button id="clear" type="button"></button></div></div>
 <p id="priv"></p>
@@ -342,6 +343,7 @@ function finish(){
   const sc=scores(),k=typeOf(sc),p=PS[k],o=flat(),mx=mixOf(sc);
   o.persona=p.n[0]+' · '+p.code[0]+(mx?'（带一点'+PS[mx].n[0]+'）':'');o.avoid=String(pct(sc.a));o.anx=String(pct(sc.b));o.lstyle=String(pct(sc.c));
   o.items=IT.map((_,i)=>A['i'+i]?.list?.length?'['+A['i'+i].list.join('')+']':(A['i'+i]?.v||'-')).join('');
+  o.itemsText=IT.map((it,i)=>{const op=it.l?LK:it.o,a=A['i'+i],vs=a?.list?.length?a.list:a?.v?[a.v]:[];return `${i+1}. ${it.q[0]}：${vs.map(v=>op[v-1]?.[0]||'').join('、')||'（没答）'}`}).join('\n');
   const axes=[[L('靠近','Close'),L('留白','Space'),sc.a,L('想多黏在一起，还是需要自己的空间','Togetherness vs. personal space')],[L('安心','Secure'),L('敏感','Sensitive'),sc.b,L('多容易担心被冷落、被放下','How easily you worry about being left')],[L('心动','Spark'),L('长情','Slow burn'),sc.c,L('爱情是被点燃的，还是慢慢长出来的','Love that ignites vs. love that grows')]];
   const between=axes.filter(x=>near(x[2])).map(x=>`${x[0]}${L('和','/')}${x[1]}`);
   const loves=[...(A.ideal?.list||[]).map(tr),...(A.ideal?.other?[A.ideal.other]:[])];
@@ -366,11 +368,21 @@ function finish(){
   $('#share').value=L(`我测出来是「${p.n[0]} · ${p.code[0]}」${p.tag[0]}：${p.say[0]}\n你是哪一种恋人？来测测：${URL_SELF}`,`I got "${p.n[1]} · ${p.code[1]}" (${p.tag[1]}): ${p.say[1]}\nWhat kind of lover are you? ${URL_SELF}`);
   const lines=['【小涵月老 · 恋爱人格卡】','恋爱人格：'+o.persona,`三条维度：留白 ${o.avoid} · 敏感 ${o.anx} · 长情 ${o.lstyle}（0–100）`];
   Q.forEach(s=>s.f.forEach(([kk,z])=>{if(o[kk])lines.push(z.replace(/（.*?）/,'').replace(/[？…]$/,'')+'：'+o[kk])}));
+  lines.push('','【人格题答案】',o.itemsText);
   lines.push('','（下面这行是给小涵的整理工具读的，请一起发送）','XHDATA:'+b64(JSON.stringify({v:4,lang,...o})));
   $('#card').value=lines.join('\n');
   $('#send').hidden=!A._ok;$('#nosend').hidden=!!A._ok;$('#late').hidden=!!A._ok;
+  if(A._ok)upload(o,lines.join('\n'),lines[lines.length-1].slice(7));
   $('#quiz').hidden=true;$('#out').hidden=false;window.scrollTo({top:0});
 }
+const UPLOAD_URL='';
+let upSig='',upState='';
+function upMsg(){const e=$('#upst');if(!UPLOAD_URL||!upState){e.hidden=true;return}e.hidden=false;e.dataset.s=upState;
+  e.textContent=upState==='go'?L('正在自动发给小涵…','Sending to Xiaohan…'):upState==='ok'?L('已经自动发给小涵了，不用再做别的。想保险的话，也可以复制下面的文字微信发给她。','Sent to Xiaohan automatically. Nothing else to do. To be safe, you can also copy the text below and send it to her.'):L('自动发送没成功（可能是网络连不上）。请复制下面的文字，微信发给小涵。','Automatic sending didn\'t work (the network may be blocked). Please copy the text below and send it to Xiaohan.')}
+async function upload(o,card,xh){if(!UPLOAD_URL)return;const sg=JSON.stringify(o);if(upSig===sg){upMsg();return}upSig=sg;upState='go';upMsg();
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+  try{await fetch(UPLOAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:'xh-love-2026',name:o.name||'',persona:o.persona||'',card,xh}),signal:ac.signal});upState='ok'}
+  catch(e){upState='fail';upSig=''}clearTimeout(t);upMsg()}
 async function cp(id,msg){try{await navigator.clipboard.writeText($(id).value);toast(msg)}catch(e){$(id).select();toast(L('请手动选中复制','Select and copy manually'))}}
 $('#copyShare').addEventListener('click',()=>cp('#share',L('已复制，可以发给朋友啦','Copied. Share it with friends')));
 $('#copy').addEventListener('click',()=>cp('#card',L('已复制，去微信发给小涵吧','Copied. Send it to Xiaohan on WeChat')));

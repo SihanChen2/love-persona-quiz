@@ -136,7 +136,7 @@ const Q=[
  ['nowFuture','选另一半时，你更看重对方现在的样子，还是一起走下去的未来？','In a partner, do you care more about who they are now, or the future you could build?','c',[['现在就稳定','Stable right now'],['更看潜力和成长','Potential and growth'],['两个都要','Both']]],
  ['findNow','现在的你，对找另一半是？','Right now, finding a partner feels like…','c',[['很想找但没遇到','I really want to, but haven\'t met the one'],['想按自己的节奏来','I\'ll go at my own pace'],['家里催得多','My family keeps pushing'],['还在犹豫','I\'m still unsure']]]]},
 {h:['关于你的家','About your family'],note:['这一页只给小涵看，不会出现在你的结果卡上。每题都可以选"不想说"。','Only for Xiaohan, never on your result card. "Prefer not to say" is always fine.'],f:[
- ['famRole','在家里，你更像哪个角色？','In your family, which role fits you?','c',[['照顾大家的老大','The eldest who looks after everyone'],['被宠着的老幺','The spoiled youngest'],['家里唯一的孩子','The only child'],['夹在中间的那个','The one in the middle'],['和家里不太联系','Not in close touch with family'],['不想说','Prefer not to say']]],
+ ['famRole','在原生家庭里，你常常是那个…（最多选 2 个）','In the family you grew up in, you were often the one who… (up to 2)','m',[['懂事的那个，很少让家里操心','Was the sensible one who rarely gave anyone worry'],['照顾大家、帮着拿主意的那个','Looked after everyone and helped make decisions'],['被宠着、被保护着的那个','Was doted on and protected'],['被寄予很多期待的那个','Carried a lot of expectations'],['家里的开心果，负责缓和气氛','Was the cheerful one who eased the mood'],['不太被看见、容易被忽略的那个','Wasn\'t really seen, easy to overlook'],['和家里有点距离，像是自己长大的','Kept some distance, as if I raised myself'],['不想说','Prefer not to say']]],
  ['famGave','长大的过程中，家里给你最多的是？（最多选 2 个）','Growing up, what did your family give you most? (up to 2)','m',[['经济上的支持','Financial support'],['情感上的陪伴','Emotional closeness'],['自由','Freedom'],['期待和要求','Expectations'],['好像都不太多','Not much of anything'],['不想说','Prefer not to say']]],
  ['famLabel','家里人对你有没有某个印象，你一直想摆脱？','Is there a label your family has for you that you\'ve always wanted to shake off?','c',[['有（可以在下面写一句）','Yes (write it below if you like)'],['没有','No'],['不想说','Prefer not to say']]]]},
 {h:['几个现实问题','A few practical ones'],note:['这一页只给小涵牵线参考，不会出现在你的结果卡上。','Only for Xiaohan. These won\'t appear on your result card.'],f:[
@@ -248,7 +248,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
 try{A=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){A={}}
 const STEPS=[{g:0},{g:1},...IT.map((_,i)=>({i})),...Q.slice(2).map((_,j)=>({g:j+2})),{ok:1}];
 const N=STEPS.length;
-const LIM={feelLoved:2,showLove:2,value:2,appreciate:2,hardTime:2,drain:2,famGave:2};
+const LIM={feelLoved:2,showLove:2,value:2,appreciate:2,hardTime:2,drain:2,famGave:2,famRole:2};
 const allOpts=Q.flatMap(s=>s.f).filter(f=>f[4]).flatMap(f=>f[4]);
 const tr=z=>{const o=allOpts.find(x=>x[0]===z);return o?T(o):z};
 function chips(k,opts,multi){

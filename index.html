@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小涵月老 · 恋爱人格测试</title>
-<meta name="claude:search" content="中英双语的恋爱人格测试：一题一屏回答情景题和自评题，得到八种原创小动物恋爱人格之一（如犬系、猫系、狼性、佛系），看到三条维度的位置、自己在寻找什么、谁更适合自己和三个反思问题。页面不保存回答。粉红暖色调、简笔可爱插画，类似性格测试。">
+<meta name="claude:search" content="中英双语的恋爱人格测试：一题一屏回答情景题和自评题，得到八种原创小动物恋爱人格之一（如犬系、猫系、狼性、佛系），看到三条维度的位置、自己在寻找什么、谁更适合自己。页面不保存回答。粉红暖色调、简笔可爱插画，类似性格测试。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1f1716);--ink:light-dark(#3a2a28,#f3e6e2);--rose:light-dark(#9a4a58,#d79aa6);--on:light-dark(#fffaf4,#2a1c1c);--blush:light-dark(#f3e8e4,#2a201f);--red:light-dark(#7d3442,#e8b0ba);--line:light-dark(#e6d3cf,#4a3836);--mut:light-dark(#86716b,#bfa9a3);--field:light-dark(#fffdf9,#261c1b);--gold:light-dark(#a88b7d,#c9ad9f)}
@@ -280,7 +280,7 @@ function intro(){
   $('#prog').innerHTML='';
   $('#stage').innerHTML=`<div class="intro"><div class="crew">${['dog','cat','bunny','pig'].map(k=>`<svg viewBox="0 0 200 200" aria-hidden="true">${C[k]}</svg>`).join('')}</div>
   <h2>${L('你是哪一种恋人？','What kind of lover are you?')}</h2>
-  <p>${L('大约 8 分钟做完。测完你会得到自己的恋爱人格，看见自己在寻找什么、什么样的人更适合你，还有三个留给自己的问题。','About 8 minutes. You\'ll get your love persona, see what you\'re looking for and who may suit you, plus three questions to sit with.')}</p>
+  <p>${L('大约 8 分钟做完。测完你会得到自己的恋爱人格，看见自己在寻找什么、什么样的人更适合你。','About 8 minutes. You\'ll get your love persona, see what you\'re looking for and who may suit you.')}</p>
   <p class="note">${L('人格题的思路来自心理学里的成人依恋研究和爱情风格研究，题目是原创的。这是帮你认识自己的小测试，不是心理诊断。','The persona questions draw on adult attachment and love-style research, written fresh for this quiz. It\'s for self-reflection, not a psychological diagnosis.')}</p>
   <p class="note">${L('这里没有标准答案。页面不会保存或上传你的回答，只有你决定发给小涵，她才会看到。除了人格题，不想答的都可以跳过。','There are no right answers. Nothing is saved or uploaded, and Xiaohan only sees it if you choose to send it. Apart from the persona questions, skip anything you like.')}</p>
   <p class="mail">${L('朋友的朋友也欢迎！做完可以把结果发邮件给小涵：','Friends of friends welcome! When you\'re done, you can email your result to Xiaohan: ')}<a href="mailto:xiaohan.lovequiz@gmail.com">xiaohan.lovequiz@gmail.com</a></p>
@@ -424,7 +424,6 @@ function finish(){
   <h3>${L('适合你的人','Who suits you')}</h3><p>${esc(T(x1.suit))}</p>
   <div class="pals">${p.best.map(([x,why])=>`<div class="pal">${fig(x)}<b>${esc(T(PS[x].n))}</b><span>${L('很配','Great match')} · ${esc(T(why))}</span></div>`).join('')}${p.care[0]?`<div class="pal care">${fig(p.care[0])}<b>${esc(T(PS[p.care[0]].n))}</b><span>${L('要小心','Take care')} · ${esc(T(p.care[1]))}</span></div>`:''}</div>
   ${p.care[0]===k2?`<p class="note">${L(`你自己也有 ${bl.p2}% 的${q.n[0]}，所以其实比别人更懂「${q.code[0]}」的人。和 Ta 在一起时，记住上面这个坑就好。`,`You're ${bl.p2}% ${q.n[1]} yourself, so you understand "${q.code[1]}" people better than most. Together, just keep that trap in mind.`)}</p>`:''}
-  <h3>${L('留给自己的三个问题','Three questions to sit with')}</h3><ol class="qs">${p.qs.map(q=>`<li>${esc(T(q))}</li>`).join('')}</ol>
   <p class="motto">${T(MOTTO)}</p>
   <p class="mail">${L('朋友的朋友也欢迎来测！不在小涵微信里的话，可以把结果发邮件给她：','Friends of friends are welcome! Not on Xiaohan\'s WeChat? Email your result to her: ')}<a href="mailto:xiaohan.lovequiz@gmail.com">xiaohan.lovequiz@gmail.com</a></p>
   <p class="fine">${L('关于这个测试：人格题参考成人依恋研究的两条维度（依恋焦虑、依恋回避，Fraley 等）和爱情风格研究（Lee、Hendrick），题目为原创，未经过正式的信效度检验。结果反映你此刻的倾向，会随经历和关系改变。它不是心理诊断；如果感情让你长期痛苦，建议找专业的心理咨询师聊聊。','About this quiz: the persona items draw on two dimensions from adult attachment research (anxiety and avoidance; Fraley and others) and on love-style research (Lee; Hendrick). The items are original and have not been formally validated. Results reflect where you are now and can change with experience. This is not a diagnosis; if relationships are causing you lasting distress, a licensed counselor can help.')}</p>`;

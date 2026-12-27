@@ -66,6 +66,8 @@ label .q{margin-bottom:0}
 .ck input{width:22px;height:22px;min-height:0;margin:3px 0 0;flex:none;accent-color:var(--rose)}
 .crew{display:flex;justify-content:center;gap:4px;margin:-4px 0 8px}.crew svg{width:min(23%,120px);height:auto}
 .intro h2{text-align:center}
+.blend{display:flex;border-radius:999px;overflow:hidden;font-weight:700;font-size:14px;margin:8px 0}.blend span{padding:8px 12px;white-space:nowrap;overflow:hidden}.blend .b1{background:var(--red);color:var(--bg)}.blend .b2{background:var(--blush);color:var(--red);text-align:right}.rs{display:flex;gap:10px;align-items:flex-start;margin:18px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:15px;cursor:pointer}.rs input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--rose)}
+.mail{text-align:center;font-size:15px}.mail a{color:var(--red);font-weight:700}
 .motto{text-align:center;font:700 18px/1.6 "Noto Serif SC",serif;color:var(--red);margin:22px 0 6px}
 #priv{margin:18px 4px 0;color:var(--mut);font-size:14px}
 .hero{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:18px;align-items:center;background:var(--blush);border-radius:20px;padding:16px}
@@ -79,7 +81,7 @@ label .q{margin-bottom:0}
 .pals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px}
 .pal{background:var(--blush);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:14px}
 .pal svg{width:96px;height:96px}.pal b{font-size:16px}.pal span{color:var(--mut)}
-.pal.care{outline:2px dashed var(--line)}
+.pal.care{background:light-dark(#e3c6c8,#4a2a2f);outline:2px dashed var(--rose)}.pal.care span{color:var(--ink)}
 .qs li{margin:8px 0}
 .fine{font-size:13px;color:var(--mut);border-top:1.5px solid var(--line);padding-top:14px;margin-top:20px}
 .sendbox{background:var(--blush);border-radius:16px;padding:16px;margin-top:18px}
@@ -281,6 +283,7 @@ function intro(){
   <p>${L('大约 8 分钟做完。测完你会得到自己的恋爱人格，看见自己在寻找什么、什么样的人更适合你，还有三个留给自己的问题。','About 8 minutes. You\'ll get your love persona, see what you\'re looking for and who may suit you, plus three questions to sit with.')}</p>
   <p class="note">${L('人格题的思路来自心理学里的成人依恋研究和爱情风格研究，题目是原创的。这是帮你认识自己的小测试，不是心理诊断。','The persona questions draw on adult attachment and love-style research, written fresh for this quiz. It\'s for self-reflection, not a psychological diagnosis.')}</p>
   <p class="note">${L('这里没有标准答案。页面不会保存或上传你的回答，只有你决定发给小涵，她才会看到。除了人格题，不想答的都可以跳过。','There are no right answers. Nothing is saved or uploaded, and Xiaohan only sees it if you choose to send it. Apart from the persona questions, skip anything you like.')}</p>
+  <p class="mail">${L('朋友的朋友也欢迎！做完可以把结果发邮件给小涵：','Friends of friends welcome! When you\'re done, you can email your result to Xiaohan: ')}<a href="mailto:xiaohan.lovequiz@gmail.com">xiaohan.lovequiz@gmail.com</a></p>
   <p class="motto">${T(MOTTO)}</p>
   <div class="nav"><span></span><button type="button" class="pri" id="next">${L('开始','Start')}</button></div></div>`;
 }
@@ -294,6 +297,8 @@ function render(){
   $('#prog').innerHTML=`<div class="bar"><i style="width:${Math.round((step+1)/N*100)}%"></i></div><span>${step+1} / ${N}</span>`;
   if(s.ok){$('#stage').innerHTML=`<h2>${L('要把结果发给小涵吗？','Send your result to Xiaohan?')}</h2>
   <p>${L('发给她的话，她会用这些信息帮你牵线。她只会在你同意后，才把你的情况告诉对方。不发也完全没关系，你一样能看到自己的完整结果。','If you send it, she\'ll use it to find you a match, and she\'ll share anything about you only after you say yes. Not sending is completely fine. You\'ll still see your full result.')}</p>
+  <label class="rs"><input type="checkbox" id="rsch" ${A._rs?'checked':''}><span>${L('（可选）我愿意让我的回答在去掉名字等身份信息后，匿名用于恋爱与亲密关系的研究。不勾也完全不影响测试和发送。','(Optional) I\'m willing to let my answers be used anonymously, with my name and other identifying details removed, for research on dating and relationships. Leaving this unticked changes nothing else.')}</span></label>
+  <p class="note">${L('目前还没有正式的研究项目。如果以后真的要用于研究，小涵会另外再征求你的同意。','There\'s no formal research study yet. If your answers are ever to be used in one, Xiaohan will ask for your consent separately.')}</p>
   <div class="okc"><button type="button" class="pri big" id="okYes">${L('发给小涵','Send to Xiaohan')}</button><button type="button" class="big" id="okNo">${L('先不用，只看我的结果','Not now, just show my result')}</button></div>
   <div class="nav"><button type="button" id="prev">${L('上一步','Back')}</button><span></span></div>`;return}
   const body=s.g!=null?`<h2>${esc(T(Q[s.g].h))}</h2>${Q[s.g].note?`<p class="note">${esc(T(Q[s.g].note))}</p>`:''}${Q[s.g].f.map(fieldHTML).join('')}`:itemHTML(s.i);
@@ -307,6 +312,7 @@ $('#stage').addEventListener('click',e=>{
     if(m){const c=A[k]||{list:[],other:''};c.list=c.list||[];if(LIM[k]&&!c.list.includes(v)&&c.list.length>=LIM[k]){toast(L(`最多选 ${LIM[k]} 个`,`Pick up to ${LIM[k]}`));return}c.list=c.list.includes(v)?c.list.filter(x=>x!==v):[...c.list,v];A[k]=c;b.setAttribute('aria-pressed',String(c.list.includes(v)))}
     else{const on=A[k]?.v===v;A[k]=on?{}:{v};b.parentNode.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!on&&x===b)));const o=b.parentNode.nextElementSibling;if(o)o.value=''}
     save();return}
+  if(e.target.id==='rsch'){A._rs=e.target.checked;save();return}
   if(e.target.id==='okYes'||e.target.id==='okNo'){A._ok=e.target.id==='okYes';save();finish();return}
   if(e.target.id==='prev'){go(-1);return}
   if(e.target.id==='next'){
@@ -319,7 +325,9 @@ $('#stage').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)re
   if(t.classList.contains('other')){if(t.dataset.m){A[k]={list:A[k]?.list||[],other:t.value.trim()}}else{if(t.value.trim()){A[k]={v:t.value.trim()};t.previousElementSibling.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'))}else delete A[k]}save();return}
   if(t.value.trim())A[k]={v:t.value.trim()};else delete A[k];save()});
 function scores(){const s={a:[],b:[],c:[]};IT.forEach((it,i)=>{const a=A['i'+i];const v=a?.list?.length?a.list.reduce((p,q)=>p+q,0)/a.list.length:a?.v;if(!v)return;let x=it.l?(v-1)/4:(v-1)/3;if(it.r)x=1-x;s[it.ax].push(x)});
-  const m=k=>s[k].length?s[k].reduce((p,q)=>p+q,0)/s[k].length:.5;return{a:m('a'),b:m('b'),c:m('c')}}
+  const m=k=>s[k].length?Math.round(1e6*s[k].reduce((p,q)=>p+q,0)/s[k].length)/1e6:.5;return{a:m('a'),b:m('b'),c:m('c')}}
+// 人格题版本：每次改人格题、选项或计分就换
+const ITEM_VER='2026-12-27';
 function typeOf(sc){const a=sc.a>=.5,b=sc.b>=.5,c=sc.c>=.5;return [['dog','bear'],['wolf','bunny'],['cat','pig'],['fox','hog']][(a?2:0)+(b?1:0)][c?1:0]}
 function flat(){const o={};Q.forEach(s=>s.f.forEach(([k,,,t])=>{const a=A[k];if(!a)return;
   if(t==='m'){const l=[...(a.list||[]),...(a.other?[a.other]:[])];if(l.length)o[k]=l.join('、')}else if(a.v)o[k]=String(a.v)}));
@@ -327,6 +335,52 @@ function flat(){const o={};Q.forEach(s=>s.f.forEach(([k,,,t])=>{const a=A[k];if(
 function b64(s){const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i++)r+=String.fromCharCode(b[i]);return btoa(r)}
 const pct=x=>Math.round(x*100);
 function near(x){return Math.abs(x-.5)<.08}
+const PX={
+dog:{love:['在一起后，你是那个先说"我想你"、先发早安的人。你喜欢把日常都分享给对方，吵架也不爱冷战，想尽快和好。你的爱很直接，对方永远不用猜你在想什么。','Once together, you\'re the one who says "I miss you" first and sends the good-morning text. You share your everyday life, hate cold wars and want to make up fast. Your love is direct, so they never have to guess.'],
+ shine:['真诚、温暖、修复力强，能让慢热的人慢慢放下防备。','Sincere, warm and quick to repair. You help guarded people relax.'],
+ blind:['热情给得太快太满时，可能没注意到对方需要缓一缓；对方回应慢，你也容易以为是不够爱。','When you give a lot, fast, you may miss that they need a breather, and read slow replies as less love.'],
+ suit:['适合你的人不一定和你一样外放，但要真诚，愿意用自己的节奏回应你。你的直接，正好能让嘴硬或慢热的人放心靠近；你也需要一个会把"谢谢你一直这么热情"说出口的人。','The right person needn\'t be as outgoing, but must be sincere and willing to answer you at their own pace. Your directness lets guarded or slow-to-warm people feel safe. You also need someone who says out loud how much your warmth means.'],
+ side:['喜欢了就想直接说出来，愿意先迈出那一步。','When you like someone, you want to say it and take the first step.']},
+bear:{love:['你的爱多半藏在行动里：记得对方胃不好，下雨会提前去接，遇到事会先站出来。你不太说甜言蜜语，但很稳，承诺过的事一定做到。和你在一起，对方会有"天塌了也有人撑着"的安心。','Your love lives in actions: you remember their weak stomach, show up early when it rains, and step up when things go wrong. Few sweet words, but you\'re steady and keep every promise. With you, they feel someone has their back no matter what.'],
+ shine:['可靠、情绪稳定、包容力强，是很多人的安全港。','Reliable, even-keeled and accepting. A safe harbor for many.'],
+ blind:['习惯照顾别人，却很少说自己累；照顾得太多，会让对方没机会长大，也让你慢慢透支。','Used to caring for others, you rarely admit you\'re tired. Over-caring can keep them from growing and quietly drain you.'],
+ suit:['适合你的人，会接住你的好，也会反过来心疼你。比起需要你一直撑着的人，你更适合一个能和你轮流撑伞的人：有自己的生活，也愿意偶尔让你靠一靠。','The right person takes in your care and cares for you back. Rather than someone you must always hold up, you suit someone who takes turns with the umbrella: a life of their own, and a shoulder for you sometimes.'],
+ side:['在乎的人有事时，你会默默站出来，说到做到。','When someone you love is in trouble, you quietly step up and keep your word.']},
+wolf:{love:['你一旦认定，就会全情投入：记得每个纪念日，愿意为对方改计划，也希望自己是对方心里的第一位。你很看重忠诚和专一，感情里最怕的是"不确定"。被稳定地爱着时，你是最热烈、最有担当的伴侣。','Once you choose someone, you\'re all in: every anniversary remembered, plans rearranged for them, and you want to be their first priority. Loyalty matters deeply to you, and uncertainty is what you fear most. Loved steadily, you\'re the most passionate, committed partner there is.'],
+ shine:['专一、热烈、有担当，爱一个人就给出全部。','Devoted, passionate and committed. When you love, you give everything.'],
+ blind:['不安时可能会吃醋、追问、想要更多证明，对方容易感到压力；越不确定，你越容易抓紧。','When insecure you may get jealous, press for answers or need more proof, which can feel like pressure. The less sure you feel, the tighter you hold.'],
+ suit:['适合你的人，回应稳定、说话算话，不会若即若离。Ta 接得住你浓烈的爱，也会主动让你知道"我在，我选的是你"。有这样的人在身边，你的爱会从紧绷变得松弛。','The right person is steady and true to their word, never hot-and-cold. They can hold your intensity and tell you, unprompted, "I\'m here, I chose you." Beside them, your love goes from tense to relaxed.'],
+ side:['认定了一个人就会很投入，也很在意自己是不是被坚定地选择。','Once you choose someone you go all in, and you care about being chosen just as firmly.']},
+bunny:{love:['你很会照顾别人的情绪，会记得对方说过的小事，也希望感情被认真对待。你喜欢稳定的日常联系：早晚安、分享小事、约好的事不临时变。被回应的时候，你会特别温柔、特别投入。','You\'re attentive to feelings, remember the little things, and want love taken seriously. You like steady daily contact: good morning and good night, small updates, plans that don\'t change last minute. When you feel answered, you\'re incredibly gentle and devoted.'],
+ shine:['体贴、细腻、长情，让伴侣感到被珍惜。','Thoughtful, perceptive and loyal. Your partner feels cherished.'],
+ blind:['等不到回应时容易胡思乱想，又不太好意思直接说"我需要你"，委屈会慢慢攒起来。','Without a reply you may overthink, yet find it hard to say "I need you," so hurt quietly piles up.'],
+ suit:['适合你的人，会主动报平安，回消息不让你等太久，愿意把你放进日常里。Ta 不一定时时刻刻黏着你，但会让你清楚地知道"我一直在"。和这样的人在一起，你会越来越放松，也越来越敢说出自己的需要。','The right person checks in without being asked, doesn\'t leave you waiting, and makes room for you in their day. Not glued to you, but clear that they\'re always there. With them you relax, and grow braver about saying what you need.'],
+ side:['你很重视陪伴和回应，希望对方让你知道 Ta 一直在。','Presence and replies matter to you, and you want to know they\'re there.']},
+cat:{love:['你在感情里很需要"自己的世界"：自己的朋友、爱好和独处时间。你不常把爱挂在嘴边，但会用自己的方式靠近，比如突然分享一首歌、半夜找对方聊天。空间被尊重的时候，你反而更愿意回来。','In love you need a world of your own: friends, hobbies, time alone. You don\'t say "love" often, but you come close in your own ways, like sending a song out of nowhere or a late-night chat. When your space is respected, you come back more.'],
+ shine:['独立、有魅力、不黏人，给伴侣很多自由，也让关系一直新鲜。','Independent, magnetic and never clingy. You give lots of freedom and keep things fresh.'],
+ blind:['对方靠得太近时，你可能下意识后退或变冷淡，让对方不知道自己做错了什么。','When someone gets too close you may pull back or cool off without meaning to, leaving them unsure what they did.'],
+ suit:['适合你的人，情绪稳定，自己的生活也很充实，不会因为你需要独处就不安。Ta 给你空间，又一直在那里，让你知道随时可以回来。这样的人，会让你慢慢愿意多靠近一点。','The right person is calm, has a full life, and doesn\'t panic when you need time alone. They give you space and stay put, so you know you can always come back. With them, you\'ll find yourself wanting to come closer.'],
+ side:['再喜欢一个人，也需要保留自己的空间和节奏。','However much you like someone, you need your own space and rhythm.']},
+pig:{love:['你在感情里不急不躁，喜欢从朋友慢慢变成恋人。在一起后，你不爱制造戏剧性，更喜欢一起吃饭、散步、各做各的事也很舒服的日常。你情绪很稳，是越相处越让人安心的伴侣。','You\'re unhurried in love and prefer friends slowly becoming more. Together, you skip the drama and love cozy routines: meals, walks, doing your own things side by side. You\'re even-keeled, the kind of partner who feels safer the longer you know them.'],
+ shine:['情绪稳定、包容、好相处，能把平凡日子过得很舒服。','Calm, accepting and easy to be with. You make ordinary days feel good.'],
+ blind:['太佛系时，对方可能感觉不到你的在乎；"不着急"也可能让你错过合适的人。','Too laid-back, and they may not feel how much you care. "No rush" can also let the right person slip by.'],
+ suit:['适合你的人，尊重你的节奏，不催你、不逼你，和你在一起很放松。Ta 最好也有自己的生活，能和你一起把日子过得平静又温暖。如果 Ta 偶尔愿意拉你出门、制造一点小惊喜，就更好了。','The right person respects your pace, never rushes or pushes, and feels easy to be around. Ideally they have their own life and can make calm, warm days with you. Bonus if they sometimes drag you out for a little adventure.'],
+ side:['你在感情里不急，更喜欢舒服、自然的节奏。','You\'re in no rush and like an easy, natural pace.']},
+fox:{love:['你心里很在乎，嘴上却常说"随便""没事"。你会偷偷记住对方的喜好，却不好意思直接表达；想靠近的时候，可能先用玩笑或小别扭试探。一旦确定对方是认真的，你会变得很软、很黏人。','You care a lot but say "whatever" or "I\'m fine." You secretly remember what they like yet find it hard to say so, testing the waters with jokes or a little attitude. Once you\'re sure they\'re serious, you turn soft and affectionate.'],
+ shine:['敏锐、有趣、爱得很深，嘴硬背后是一颗很真的心。','Perceptive, witty and deeply loving. Behind the snark is a very real heart.'],
+ blind:['怕受伤时会先推开对方，或者说反话；对方可能当真而退后，你又会失望。','Afraid of getting hurt, you may push them away or say the opposite of what you mean. They may take it literally and step back, leaving you disappointed.'],
+ suit:['适合你的人，坚定、有耐心，看得懂你嘴硬背后的在乎，不会被一两句反话吓跑。Ta 会直接告诉你"我喜欢你"，让你不用反复猜。在这样的人身边，你可以慢慢学会说真心话。','The right person is firm and patient, reads the care behind your snark, and isn\'t scared off by a sarcastic line. They tell you plainly that they like you, so you don\'t have to keep guessing. Beside them, you can learn to say what you really mean.'],
+ side:['心里很在乎，嘴上却不太好意思说，怕先说出口的人会受伤。','You care deeply but find it hard to say, afraid the one who speaks first gets hurt.']},
+hog:{love:['你需要很长时间才会真正信任一个人，刚开始可能显得冷淡、谨慎。你会观察对方是不是说到做到、会不会突然消失。等你确认安全了，就会把最柔软的一面交出来，而且非常长情。','It takes you a long time to truly trust someone, so you may seem cool and cautious at first. You watch whether they keep their word or might vanish. Once you feel safe, you hand over your softest self, and you love for the long haul.'],
+ shine:['真诚、长情、珍惜感情，信任一旦建立就很牢固。','Sincere, loyal and devoted. Once built, your trust runs deep.'],
+ blind:['防备太久时，好的人也可能以为你没兴趣而离开；一点小冷淡，也容易被你当成"果然会受伤"的证据。','Guarded too long, good people may think you\'re not interested and leave. A small cool moment can feel like proof you\'ll get hurt.'],
+ suit:['适合你的人，温柔、有耐心、说到做到，不会逼你马上打开，也不会因为你慢就放弃。Ta 愿意先和你做很久的朋友，用一次次的稳定让你知道靠近是安全的。','The right person is gentle, patient and true to their word. They won\'t push you to open up, or give up because you\'re slow. They\'re happy to be friends for a long time, showing again and again that closeness is safe.'],
+ side:['靠近之前需要先确认安全，信任要慢慢建立。','You need to feel safe before getting close, and trust builds slowly.']}
+};
+const AXK={dog:[0,0,0],bear:[0,0,1],wolf:[0,1,0],bunny:[0,1,1],cat:[1,0,0],pig:[1,0,1],fox:[1,1,0],hog:[1,1,1]};
+// 人格比例：每条维度先往中间收 20%（0–1 变成 0.1–0.9），把三条维度的贴近度相乘，得到和每种人格的贴近程度；主人格与 typeOf 相同，第二人格是剩下最接近的，两者按贴近度分成 100%。
+function blendOf(sc){const s=x=>.5+(x-.5)*.8,k1=typeOf(sc),w=k=>{const[a,b,c]=AXK[k];return (a?s(sc.a):1-s(sc.a))*(b?s(sc.b):1-s(sc.b))*(c?s(sc.c):1-s(sc.c))};
+  const k2=Object.keys(AXK).filter(k=>k!==k1).sort((x,y)=>w(y)-w(x))[0],p1=Math.round(100*w(k1)/(w(k1)+w(k2)));return{k1,k2,p1,p2:100-p1}}
 function mixOf(sc){const f={a:sc.a,b:sc.b,c:sc.c};let any=0;for(const k in f){if(Math.abs(f[k]-.5)<=.125){f[k]=f[k]>=.5?.49:.5;any=1}}return any?typeOf(f):null}
 function manual(){const g=k=>{const a=A[k];if(!a)return '';const l=a.list?[...a.list.map(tr),...(a.other?[a.other]:[])]:a.v?[tr(a.v)]:[];return l.join(L('、',', '))};
   const rows=[[L('自己的时间','Time alone'),g('space')],[L('让你感到被爱','You feel loved by'),g('feelLoved')],[L('你表达爱的方式','You show love by'),g('showLove')],[L('吵架时你会','In a fight you'),g('fight')],[L('吵架后你希望','After a fight you want'),g('fightNeed')],[L('你心里的承诺','Commitment to you'),g('commit')],[L('最难时希望 Ta','At your hardest, you want them to'),g('hardTime')],[L('最希望被欣赏','Most want to be appreciated for'),g('appreciate')],[L('只能选一个时','When you must choose'),['tSpark','tTalk','tCareer','tSpace'].map(g).filter(Boolean).join(L('；','; '))]].filter(r=>r[1]);
@@ -340,8 +394,8 @@ const LANGMAP={'听到真心的夸奖和肯定':0,'Ta 放下手机，专心陪�
 const LANGMAP2={'直接说出来':0,'花时间陪 Ta':1,'记住 Ta 的喜好':2,'帮 Ta 做事、解决问题':3,'拥抱、贴贴':4,'送礼物、制造惊喜':5};
 const stampSVG=(k,lab)=>`<svg role="img" aria-label="${esc(lab)}" viewBox="0 0 200 228" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="228" fill="#fffaf4"/><g fill="var(--bg)"><circle cx="12" cy="2" r="5"/><circle cx="12" cy="226" r="5"/><circle cx="2" cy="14" r="5"/><circle cx="198" cy="14" r="5"/><circle cx="29.6" cy="2" r="5"/><circle cx="29.6" cy="226" r="5"/><circle cx="2" cy="31.6" r="5"/><circle cx="198" cy="31.6" r="5"/><circle cx="47.2" cy="2" r="5"/><circle cx="47.2" cy="226" r="5"/><circle cx="2" cy="49.2" r="5"/><circle cx="198" cy="49.2" r="5"/><circle cx="64.80000000000001" cy="2" r="5"/><circle cx="64.80000000000001" cy="226" r="5"/><circle cx="2" cy="66.80000000000001" r="5"/><circle cx="198" cy="66.80000000000001" r="5"/><circle cx="82.4" cy="2" r="5"/><circle cx="82.4" cy="226" r="5"/><circle cx="2" cy="84.4" r="5"/><circle cx="198" cy="84.4" r="5"/><circle cx="100" cy="2" r="5"/><circle cx="100" cy="226" r="5"/><circle cx="2" cy="102" r="5"/><circle cx="198" cy="102" r="5"/><circle cx="117.60000000000001" cy="2" r="5"/><circle cx="117.60000000000001" cy="226" r="5"/><circle cx="2" cy="119.60000000000001" r="5"/><circle cx="198" cy="119.60000000000001" r="5"/><circle cx="135.20000000000002" cy="2" r="5"/><circle cx="135.20000000000002" cy="226" r="5"/><circle cx="2" cy="137.20000000000002" r="5"/><circle cx="198" cy="137.20000000000002" r="5"/><circle cx="152.8" cy="2" r="5"/><circle cx="152.8" cy="226" r="5"/><circle cx="2" cy="154.8" r="5"/><circle cx="198" cy="154.8" r="5"/><circle cx="170.4" cy="2" r="5"/><circle cx="170.4" cy="226" r="5"/><circle cx="2" cy="172.4" r="5"/><circle cx="198" cy="172.4" r="5"/><circle cx="188" cy="2" r="5"/><circle cx="188" cy="226" r="5"/><circle cx="2" cy="190" r="5"/><circle cx="198" cy="190" r="5"/></g><rect x="14" y="14" width="172" height="200" fill="none" stroke="#a88b7d" stroke-width="2"/><rect x="19" y="19" width="162" height="190" fill="none" stroke="#a88b7d" stroke-width=".8"/><g transform="translate(20,8) scale(.8)">${C[k]}</g><text x="100" y="188" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="700" font-size="17" fill="#9a4a58">${esc(lab)}</text><text x="100" y="205" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="9.5" letter-spacing="2" fill="#a88b7d">${L('小涵月老 · 恋爱人格','Xiaohan · Love Persona')}</text></svg>`;
 function finish(){
-  const sc=scores(),k=typeOf(sc),p=PS[k],o=flat(),mx=mixOf(sc);
-  o.persona=p.n[0]+' · '+p.code[0]+(mx?'（带一点'+PS[mx].n[0]+'）':'');o.avoid=String(pct(sc.a));o.anx=String(pct(sc.b));o.lstyle=String(pct(sc.c));
+  const sc=scores(),k=typeOf(sc),p=PS[k],o=flat(),mx=mixOf(sc),bl=blendOf(sc),k2=bl.k2,q=PS[k2],x1=PX[k],x2=PX[k2];
+  o.persona=p.n[0]+' · '+p.code[0]+(mx?'（带一点'+q.n[0]+'）':'');o.blend=`${p.n[0]} ${bl.p1}% · ${q.n[0]} ${bl.p2}%`;o.research=A._rs?'愿意':'没有同意';o.avoid=String(pct(sc.a));o.anx=String(pct(sc.b));o.lstyle=String(pct(sc.c));
   o.items=IT.map((_,i)=>A['i'+i]?.list?.length?'['+A['i'+i].list.join('')+']':(A['i'+i]?.v||'-')).join('');
   o.itemsText=IT.map((it,i)=>{const op=it.l?LK:it.o,a=A['i'+i],vs=a?.list?.length?a.list:a?.v?[a.v]:[];return `${i+1}. ${it.q[0]}：${vs.map(v=>op[v-1]?.[0]||'').join('、')||'（没答）'}`}).join('\n');
   const axes=[[L('靠近','Close'),L('留白','Space'),sc.a,L('想多黏在一起，还是需要自己的空间','Togetherness vs. personal space')],[L('安心','Secure'),L('敏感','Sensitive'),sc.b,L('多容易担心被冷落、被放下','How easily you worry about being left')],[L('心动','Spark'),L('长情','Slow burn'),sc.c,L('爱情是被点燃的，还是慢慢长出来的','Love that ignites vs. love that grows')]];
@@ -350,9 +404,15 @@ function finish(){
   const vals=[...(A.value?.list||[]).map(tr),...(A.value?.other?[A.value.other]:[])];
   const seekTxt=[loves.length?L(`你在寻找一段「${loves.join('、')}」的感情`,`You\'re looking for a relationship that is: ${loves.join(', ')}`):'',vals.length?L(`你最看重${vals.join('、')}`,`You value ${vals.join(', ')} most`):'',o.alone?L(`你最希望有人陪你${tr(o.alone)}`,`You most wish someone would share ${tr(o.alone)} with you`):''].filter(Boolean).join(L('；','. '))+L('。','.');
   const fig=x=>`<svg viewBox="0 0 200 200" role="img" aria-label="${esc(T(PS[x].n))}">${C[x]}</svg>`;
-  $('#res').innerHTML=`<div class="hero"><div class="pic">${stampSVG(k,T(p.n)+' · '+T(p.code))}</div><div><p class="kicker">${esc(o.name||'')}${L('，你的恋爱人格是','\'s love persona')}</p><h2 class="pn">${esc(T(p.n))}</h2><p class="pc">${esc(T(p.code))} · ${esc(T(p.tag))}</p><p class="ps">“${esc(T(p.say))}”</p>${mx?`<p class="mix">${L(`也带一点${PS[mx].n[0]}（${PS[mx].code[0]}）`,`with a bit of ${PS[mx].n[1]} (${PS[mx].code[1]})`)}</p>`:''}</div></div>
+  $('#res').innerHTML=`<div class="hero"><div class="pic">${stampSVG(k,T(p.n)+' · '+T(p.code))}</div><div><p class="kicker">${esc(o.name||'')}${L('，你的恋爱人格是','\'s love persona')}</p><h2 class="pn">${esc(T(p.n))}</h2><p class="pc">${esc(T(p.code))} · ${esc(T(p.tag))}</p><p class="ps">“${esc(T(p.say))}”</p><p class="mix">${L(`${p.n[0]} ${bl.p1}% · ${q.n[0]} ${bl.p2}%`,`${p.n[1]} ${bl.p1}% · ${q.n[1]} ${bl.p2}%`)}</p></div></div>
   <p>${esc(T(p.vibe))}</p>
-  ${mx?`<p class="note">${L(`你有几条维度在中间附近，所以你不只是${p.n[0]}，也有${PS[mx].n[0]}的一面：${PS[mx].say[0]}`,`A few of your scores sit near the middle, so you're not only ${p.n[1]}. You also have a ${PS[mx].n[1]} side: ${PS[mx].say[1]}`)}</p>`:''}
+  <h3>${L('你的两种人格','Your two personas')}</h3>
+  <div class="blend"><span class="b1" style="flex:${bl.p1}">${esc(T(p.n))} ${bl.p1}%</span><span class="b2" style="flex:${bl.p2}">${bl.p2>=15?esc(T(q.n))+' ':''}${bl.p2}%</span></div>
+  <p>${L(`你主要是${p.n[0]}（${p.code[0]}），也带着 ${bl.p2}% 的${q.n[0]}（${q.code[0]}）：${x2.side[0]}`,`You're mainly ${p.n[1]} (${p.code[1]}), with ${bl.p2}% ${q.n[1]} (${q.code[1]}): ${x2.side[1]}`)}</p>
+  <p class="note">${L('比例怎么来的：根据你在下面三条维度上的位置，算出你和每种人格有多接近，再把最接近的两种放在一起比。某条维度越靠近中间，第二种人格的比例就越高。这只是倾向，不是诊断。','How this is worked out: from where you sit on the three scales below, we measure how close you are to each persona and compare the two closest. The nearer a scale is to the middle, the bigger your second persona. It\'s a tendency, not a diagnosis.')}</p>
+  <h3>${L('在亲密关系里的你','You in a relationship')}</h3><p>${esc(T(x1.love))}</p>
+  <dl class="man"><dt>${L('闪光点','Strengths')}</dt><dd>${esc(T(x1.shine))}</dd><dt>${L('要留意','Watch for')}</dt><dd>${esc(T(x1.blind))}</dd></dl>
+  <h3>${L(`你身上 ${bl.p2}% 的${q.n[0]}`,`Your ${bl.p2}% ${q.n[1]}`)}</h3><p>${esc(T(x2.love))}</p>
   <h3>${L('你在三条维度上的位置','Where you sit')}</h3>
   <p class="note">${L('这是你此刻的状态，不是给你贴的标签。隔一段时间再测，有几题答得不一样很正常，离中间越近的维度越容易变。第一次凭直觉作答的结果，通常最接近真实的你。','This is where you are now, not a fixed label. If you retake it later, a few answers may change. That\'s normal, especially on scales near the middle. Your first, gut-feel answers usually say the most.')}</p>
   ${axes.map(([l,r,x,d])=>`<div class="ax"><div class="axl"><b>${l}</b><span>${d}</span><b>${r}</b></div><div class="track"><i style="left:${pct(x)}%"></i></div></div>`).join('')}
@@ -360,16 +420,19 @@ function finish(){
   ${seekTxt.length>1?`<h3>${L('你在寻找什么','What you\'re looking for')}</h3><p>${esc(seekTxt)}</p>`:''}
   ${manual()}
   <h3>${L('你在感情里需要什么','What you need in love')}</h3><p>${esc(T(p.need))}</p>
-  <h3>${L('你容易被谁吸引，谁更适合你','Who draws you in, and who suits you')}</h3><p>${esc(T(p.attract))}</p>
+  <h3>${L('你容易被谁吸引','Who draws you in')}</h3><p>${esc(T(p.attract))}</p>
+  <h3>${L('适合你的人','Who suits you')}</h3><p>${esc(T(x1.suit))}</p>
   <div class="pals">${p.best.map(([x,why])=>`<div class="pal">${fig(x)}<b>${esc(T(PS[x].n))}</b><span>${L('很配','Great match')} · ${esc(T(why))}</span></div>`).join('')}${p.care[0]?`<div class="pal care">${fig(p.care[0])}<b>${esc(T(PS[p.care[0]].n))}</b><span>${L('要小心','Take care')} · ${esc(T(p.care[1]))}</span></div>`:''}</div>
+  ${p.care[0]===k2?`<p class="note">${L(`你自己也有 ${bl.p2}% 的${q.n[0]}，所以其实比别人更懂「${q.code[0]}」的人。和 Ta 在一起时，记住上面这个坑就好。`,`You're ${bl.p2}% ${q.n[1]} yourself, so you understand "${q.code[1]}" people better than most. Together, just keep that trap in mind.`)}</p>`:''}
   <h3>${L('留给自己的三个问题','Three questions to sit with')}</h3><ol class="qs">${p.qs.map(q=>`<li>${esc(T(q))}</li>`).join('')}</ol>
   <p class="motto">${T(MOTTO)}</p>
+  <p class="mail">${L('朋友的朋友也欢迎来测！不在小涵微信里的话，可以把结果发邮件给她：','Friends of friends are welcome! Not on Xiaohan\'s WeChat? Email your result to her: ')}<a href="mailto:xiaohan.lovequiz@gmail.com">xiaohan.lovequiz@gmail.com</a></p>
   <p class="fine">${L('关于这个测试：人格题参考成人依恋研究的两条维度（依恋焦虑、依恋回避，Fraley 等）和爱情风格研究（Lee、Hendrick），题目为原创，未经过正式的信效度检验。结果反映你此刻的倾向，会随经历和关系改变。它不是心理诊断；如果感情让你长期痛苦，建议找专业的心理咨询师聊聊。','About this quiz: the persona items draw on two dimensions from adult attachment research (anxiety and avoidance; Fraley and others) and on love-style research (Lee; Hendrick). The items are original and have not been formally validated. Results reflect where you are now and can change with experience. This is not a diagnosis; if relationships are causing you lasting distress, a licensed counselor can help.')}</p>`;
   $('#share').value=L(`我测出来是「${p.n[0]} · ${p.code[0]}」${p.tag[0]}：${p.say[0]}\n你是哪一种恋人？来测测：${URL_SELF}`,`I got "${p.n[1]} · ${p.code[1]}" (${p.tag[1]}): ${p.say[1]}\nWhat kind of lover are you? ${URL_SELF}`);
-  const lines=['【小涵月老 · 恋爱人格卡】','恋爱人格：'+o.persona,`三条维度：留白 ${o.avoid} · 敏感 ${o.anx} · 长情 ${o.lstyle}（0–100）`];
+  const lines=['【小涵月老 · 恋爱人格卡】','恋爱人格：'+o.persona,'人格比例：'+o.blend,'匿名用于研究：'+o.research,`三条维度：留白 ${o.avoid} · 敏感 ${o.anx} · 长情 ${o.lstyle}（0–100）`];
   Q.forEach(s=>s.f.forEach(([kk,z])=>{if(o[kk])lines.push(z.replace(/（.*?）/,'').replace(/[？…]$/,'')+'：'+o[kk])}));
   lines.push('','【人格题答案】',o.itemsText);
-  lines.push('','（下面这行是给小涵的整理工具读的，请一起发送）','XHDATA:'+b64(JSON.stringify({v:4,lang,...o})));
+  lines.push('','（下面这行是给小涵的整理工具读的，请一起发送）','XHDATA:'+b64(JSON.stringify({v:4,itemVer:ITEM_VER,lang,...o})));
   $('#card').value=lines.join('\n');
   $('#send').hidden=!A._ok;$('#nosend').hidden=!!A._ok;$('#late').hidden=!!A._ok;
   if(A._ok)upload(o,lines.join('\n'),lines[lines.length-1].slice(7));
@@ -392,7 +455,7 @@ $('#clear').addEventListener('click',e=>{const b=e.target;if(!b.dataset.sure){b.
 $('#lang').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';relabel();if($('#out').hidden)render();else finish()});
 function relabel(){
   $('#h_share').textContent=L('分享给朋友','Share with friends');$('#copyShare').textContent=L('复制分享文字','Copy share text');
-  $('#h_send').textContent=L('发给小涵','Send to Xiaohan');$('#p_send').textContent=L('复制下面全部文字，微信发给小涵。只有她会看到，用来帮你牵线。','Copy everything below and send it to Xiaohan on WeChat. Only she will see it.');
+  $('#h_send').textContent=L('发给小涵','Send to Xiaohan');$('#p_send').textContent=L('复制下面全部文字，微信发给小涵；不在她微信里的话，也可以发邮件到 xiaohan.lovequiz@gmail.com。只有她会看到，用来帮你牵线。','Copy everything below and send it to Xiaohan on WeChat, or email it to xiaohan.lovequiz@gmail.com. Only she will see it.');
   $('#copy').textContent=L('复制给小涵','Copy for Xiaohan');$('#late').textContent=L('发给小涵','Send to Xiaohan');$('#nosend').textContent=L('你选了先不发给小涵，所以这里不生成给她的资料卡。之后想发，点"发给小涵"就行。','You chose not to send it, so no card for Xiaohan was made. Changed your mind? Tap "Send to Xiaohan".');
   $('#redo').textContent=L('改一改','Edit answers');$('#clear').textContent=L('清除我的回答','Clear my answers');
   $('#priv').textContent=L('页面不会保存或上传你的回答。草稿只暂存在这台设备的浏览器里，可以随时清除。','Nothing is saved or uploaded. Your draft stays only in this browser on this device, and you can clear it anytime.');
